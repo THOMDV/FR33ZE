@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FR33ZE | PO LEF - Thom de Vries</title>
+    <style>
+        :root {
+            --accent: #00d4ff;
+            --bg: #050505;
+            --card-bg: #111;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', Arial, sans-serif;
+            background: var(--bg);
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: rgba(0,0,0,0.95);
+            position: fixed;
+            width: 90%;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+        }
+
+        .logo-nav { height: 40px; }
+
+        nav a {
+            color: #888;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 20px;
+        }
+
+        .cart-status {
+            cursor: pointer;
+            background: white;
+            color: black;
+            padding: 8px 18px;
+            border-radius: 4px;
+            font-weight: 800;
+        }
+
+        .hero {
+            height: 30vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url("https://images.unsplash.com/photo-1482192505345-5655af888cc4");
+            background-size: cover;
+        }
+
+        .section-title {
+            padding: 60px 5% 20px;
+            font-size: 24px;
+            text-align: center;
+            border-bottom: 1px solid #222;
+            margin: 0 5% 30px;
+            letter-spacing: 5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 5% 60px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #fdfdfd;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .img-back { opacity: 0; }
+        .image-container:hover .img-front { opacity: 0; }
+        .image-container:hover .img-back { opacity: 1; }
+
+        .card-info { padding: 20px; text-align: center; }
+        .price { color: var(--accent); font-weight: bold; font-size: 20px; display: block; margin: 10px 0; }
+
+        .btn-add {
+            background: white;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .philosophical-section {
+            padding: 80px 10%;
+            background: #0a0a0a;
+            line-height: 1.8;
+            border-top: 1px solid #222;
+        }
+
+        .philosophical-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .philosophical-section h2 { color: var(--accent); margin-top: 0; }
+        .philosophical-section h3 { color: #fff; font-size: 1.2em; border-left: 3px solid var(--accent); padding-left: 15px; }
+
+        footer {
+            padding: 40px;
+            text-align: center;
+            color: #555;
+            font-size: 13px;
+        }
+
+        #checkout-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.98);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #111;
+            max-width: 600px;
+            padding: 40px;
+            border: 1px solid var(--accent);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://i.imgur.com/W4gBAya.png" alt="FR33ZE" class="logo-nav">
+    <nav>
+        <a href="#kleding">Kleding</a>
+        <a href="#huishouden">Huishouden</a>
+        <a href="#baby">Baby</a>
+        <a href="#filosofie">Filosofie</a>
+    </nav>
+    <div class="cart-status" onclick="openCheckout()">MAND (<span id="cart-count">0</span>)</div>
+</header>
+
+<section class="hero">
+    <h1 style="letter-spacing: 10px;">FR33ZE</h1>
+    <p style="color: #888;">BEVRIES JE IDENTITEIT.</p>
+</section>
+
+<div class="section-title" id="kleding">KLEDING</div>
+<div class="grid">
+    <div class="card">
+        <div class="image-container">
+            <img src="https://i.imgur.com/Fu8etYP.png" class="img-front">
+            <img src="https://i.imgur.com/SAwWC9Y.png" class="img-back">
+        </div>
+        <div class="card-info">
+            <h3>FR33ZE T-Shirt</h3>
+            <span class="price">€299</span>
+            <button class="btn-add" onclick="addToCart(299)">+ In Winkelmand</button>
+        </div>
+    </div>
+    <div class="card">
+        <div class="image-container">
+            <img src="https://i.imgur.com/hr5iE55.png" class="img-front">
+            <img src="https://i.imgur.com/rOJgD8w.png" class="img-back">
+        </div>
+        <div class="card-info">
+            <h3>Long Sleeve Ice</h3>
+            <span class="price">€389</span>
+            <button class="btn-add" onclick="addToCart(389)">+ In Winkelmand</button>
+        </div>
+    </div>
+    <div class="card">
+        <div class="image-container">
+            <img src="https://i.imgur.com/wWLXUF6.png" class="img-front">
+            <img src="https://i.imgur.com/J9g37p9.png" class="img-back">
+        </div>
+        <div class="card-info">
+            <h3>Vortex Hoodie</h3>
+            <span class="price">€649</span>
+            <button class="btn-add" onclick="addToCart(649)">+ In Winkelmand</button>
+        </div>
+    </div>
+    <div class="card">
+        <div class="image-container">
+            <img src="https://i.imgur.com/m3MTuCS.png" class="img-front">
+            <img src="https://i.imgur.com/WBqz42b.png" class="img-back">
+        </div>
+        <div class="card-info">
+            <h3>Classic Sweater</h3>
+            <span class="price">€589</span>
+            <button class="btn-add" onclick="addToCart(589)">+ In Winkelmand</button>
+        </div>
+    </div>
+    <div class="card">
+        <div class="image-container">
+            <img src="https://i.imgur.com/sI1afJr.png" class="img-front">
+            <img src="https://i.imgur.com/sI1afJr.png" class="img-back">
+        </div>
+        <div class="card-info">
+            <h3>FR33ZE Cap</h3>
+            <span class="price">€195</span>
+            <button class="btn-add" onclick="addToCart(195)">+ In Winkelmand</button>
+        </div>
+    </div>
+</div>
+
+<div class="section-title" id="huishouden">HUISHOUDEN</div>
+<div class="grid">
+    <div class="card">
+        <div class="image-container">
+            <img src="https://i.imgur.com/rudK1wB.png" class="img-front">
+            <img src="https://i.imgur.com/rudK1wB.png" class="img-back">
+        </div>
+        <div class="card-info">
+            <h3>FR33ZE Koffiemok</h3>
+            <span class="price">€145</span>
+            <button class="btn-add" onclick="addToCart(145)">+ In Winkelmand</button>
+        </div>
+    </div>
+    <div class="card">
+        <div class="image-container">
+            <img src="https://i.imgur.com/DyablwW.png" class="img-front">
+            <img src="https://i.imgur.com/DyablwW.png" class="img-back">
+        </div>
+        <div class="card-info">
+            <h3>Luxury Tote Shopper</h3>
+            <span class="price">€899</span>
+            <button class="btn-add" onclick="addToCart(899)">+ In Winkelmand</button>
+        </div>
+    </div>
+    <div class="card">
+        <div class="image-container">
+            <img src="https://i.imgur.com/12G8pYH.png" class="img-front">
+            <img src="https://i.imgur.com/12G8pYH.png" class="img-back">
+        </div>
+        <div class="card-info">
+            <h3>Designer Bankkussen</h3>
+            <span class="price">€425</span>
+            <button class="btn-add" onclick="addToCart(425)">+ In Winkelmand</button>
+        </div>
+    </div>
+</div>
+
+<div class="section-title" id="baby">BABY</div>
+<div class="grid">
+    <div class="card">
+        <div class="image-container">
+            <img src="https://i.imgur.com/whBnGJP.png" class="img-front">
+            <img src="https://i.imgur.com/whBnGJP.png" class="img-back">
+        </div>
+        <div class="card-info">
+            <h3>Ice Baby Romper</h3>
+            <span class="price">€189</span>
+            <button class="btn-add" onclick="addToCart(189)">+ In Winkelmand</button>
+        </div>
+    </div>
+</div>
+
+<section class="philosophical-section" id="filosofie">
+    <div class="philosophical-grid">
+        <div>
+            <h2>Het Merk & De Maatschappij</h2>
+            <p>
+                FR33ZE is een filosofisch ontwerp dat de relatie tussen <strong>identiteit, status en cultuur</strong> onderzoekt. 
+                In deze webshop onderzoeken we de vraag: <em>"Wat zegt cultuur over wat mensen belangrijk vinden?"</em>. 
+                Kleding en merken laten zien wie mensen willen zijn en waarom ze gerespecteerd willen worden.
+            </p>
+            <h3>Waarom is status belangrijk?</h3>
+            <p>
+                Status geeft mensen het gevoel erbij te horen en succesvol te zijn. 
+                Door absurde prijzen te vragen voor alledaagse objecten, zoals een kussen of mok, confronteren we de bezoeker met de drang om status te 'kopen'[cite: 31].
+            </p>
+        </div>
+        <div>
+            <h2>Onderzoeksvragen</h2>
+            <h3>Wat zegt dit over wie mensen willen zijn?</h3>
+            <p>
+                Dit onderwerp laat zien dat mensen graag een krachtige en exclusieve versie van zichzelf tonen. 
+                Het merk FR33ZE fungeert als een schild: het toont zelfvertrouwen door middel van uiterlijke vertoning.
+            </p>
+            <h3>Kun je cultuur ontwerpen?</h3>
+            <p>
+                Ja, cultuur kan worden ontworpen door symbolen en waarden te creëren waar mensen zich aan willen spiegelen. 
+                FR33ZE is een voorbeeld van een ontworpen subcultuur waarin exclusiviteit de belangrijkste factor is.
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <strong>FR33ZE Headquarters</strong><br>
+    Postbus: Rooseveltweg 5 | Eigenaar: Thom de Vries<br>
+    <em>Eindopdracht Filosofisch kijken naar cultuur </em>
+</footer>
+
+<div id="checkout-modal">
+    <div class="modal-content">
+        <h2 style="color:var(--accent)">STOP EN DENK NA.</h2>
+        <p>Totaalbedrag: €<span id="modal-total">0</span></p>
+        <div style="text-align: left; margin: 20px 0; color: #ccc; font-size: 14px;">
+            <p>Je wilde zojuist een enorm bedrag uitgeven. Voor mijn <strong>PO LEF</strong> onderzoek ik waarom mensen status belangrijker vinden dan de echte waarde van een product[cite: 6, 7].</p>
+            <p><strong>Identiteit is niet te koop. Wees je eigen merk.</strong></p>
+        </div>
+        <button class="btn-add" onclick="closeCheckout()">Sluiten</button>
+    </div>
+</div>
+
+<script>
+    let cartTotal = 0;
+    let itemCount = 0;
+
+    function addToCart(price) {
+        cartTotal += price;
+        itemCount++;
+        document.getElementById('cart-count').innerText = itemCount;
+        alert("Toegevoegd. Vult dit de leegte?");
+    }
+
+    function openCheckout() {
+        if(itemCount === 0) return alert("Je mandje is leeg.");
+        document.getElementById('modal-total').innerText = cartTotal;
+        document.getElementById('checkout-modal').style.display = 'flex';
+    }
+
+    function closeCheckout() {
+        document.getElementById('checkout-modal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
